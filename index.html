@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Career Path Recommender</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="animate-fade-in">
+            <h1>Level Up Your Career</h1>
+            <p class="subtitle">AI-powered career roadmap generator. Analyze your skills, unlock new paths, and dominate your future.</p>
+        </header>
+
+        <main class="animate-fade-in delay-1">
+            <div class="glass-card">
+                <form action="/recommend" method="post">
+                    <div class="form-group">
+                        <label for="name">Player Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gpa">Current Level (GPA)</label>
+                        <input type="number" id="gpa" name="gpa" step="0.01" min="0" max="4.0" placeholder="e.g. 3.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Acquired Skills (Comma separated)</label>
+                        <textarea id="skills" name="skills" rows="3" placeholder="e.g. Python, Java, Communication, SQL" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interests">Quests / Interests (Comma separated)</label>
+                        <textarea id="interests" name="interests" rows="3" placeholder="e.g. AI, Web Development, Data Science" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate Roadmap 🚀</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

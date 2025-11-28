@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Career Roadmap</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="animate-fade-in">
+            <h1>Career Roadmap Unlocked</h1>
+            <p class="subtitle">Welcome, {{ data.student_name }}. Here are your optimal paths.</p>
+        </header>
+
+        <main>
+            <h2 class="section-title animate-fade-in delay-1">Recommended Classes (Careers)</h2>
+            <div class="roadmap-container">
+                {% for career in data.recommended_careers %}
+                <div class="career-card animate-fade-in delay-{{ loop.index }}">
+                    <div class="career-title">{{ career.title }}</div>
+                    <div class="match-score">High Match</div>
+                    <p>{{ career.description }}</p>
+
+                    <div class="stats-grid"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; font-size: 0.9rem; color: var(--text-muted);">
+                        <div>💰 {{ career.average_salary }}</div>
+                        <div>📈 {{ career.growth_outlook }} Growth</div>
+                    </div>
+
+                    <div class="section-title" style="font-size: 1rem; margin-top: 1rem;">Required Skills</div>
+                    <div>
+                        {% for skill in career.required_skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="glass-card animate-fade-in delay-3" style="max-width: 100%; margin-top: 3rem;">
+                <h2 style="margin-top: 0;">Skill Gaps & Quests</h2>
+                <p class="subtitle" style="margin: 0 0 1.5rem 0;">Complete these courses to level up.</p>
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 class="section-title">Missing Skills</h3>
+                    {% for skill in data.skill_gaps %}
+                    <span class="skill-tag missing">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+
+                <h3 class="section-title">Recommended Courses</h3>
+                <ul class="course-list">
+                    {% for course in data.recommended_courses %}
+                    <li class="course-item">
+                        <span class="course-title">{{ course.title }}</span>
+                        <div class="course-provider">{{ course.provider }} • {{ course.difficulty }}</div>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/" class="btn-primary"
+                        style="display: inline-block; width: auto; padding: 0.75rem 2rem;">Start New Game</a>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
